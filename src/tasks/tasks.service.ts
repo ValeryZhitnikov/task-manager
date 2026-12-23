@@ -13,7 +13,10 @@ export class TasksService {
   ) {}
 
   async create(createTaskDto: CreateTaskDto): Promise<Task> {
-    const task = this.taskRepository.create(createTaskDto);
+    const task = this.taskRepository.create({
+      ...createTaskDto,
+      category: createTaskDto.category ? { id: createTaskDto.category } : null,
+    });
     return this.taskRepository.save(task);
   }
 
@@ -31,7 +34,10 @@ export class TasksService {
   }
 
   async update(id: number, updateTaskDto: UpdateTaskDto): Promise<Task> {
-    const result = await this.taskRepository.update(id, updateTaskDto);
+    const result = await this.taskRepository.update(id, {
+      ...updateTaskDto,
+      category: updateTaskDto.category ? { id: updateTaskDto.category } : null,
+    });
 
     if (result.affected === 0) {
       throw new NotFoundException(`Задача с ID ${id} не найдена`);
