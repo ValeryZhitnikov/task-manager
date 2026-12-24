@@ -21,7 +21,11 @@ export class TasksService {
   }
 
   async findAll(): Promise<Task[]> {
-    return this.taskRepository.find();
+    return this.taskRepository.find({
+      relations: {
+        category: true,
+      },
+    });
   }
 
   async findOne(id: number): Promise<Task | null> {
