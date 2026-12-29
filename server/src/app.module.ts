@@ -3,6 +3,8 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TasksModule } from './tasks/tasks.module.js';
 import { TaskCategoriesModule } from './task-categories/task-categories.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { UsersModule } from './users/users.module.js';
 
 @Module({
   imports: [
@@ -22,6 +24,8 @@ import { TaskCategoriesModule } from './task-categories/task-categories.module.j
     }),
     TasksModule,
     TaskCategoriesModule,
+    AuthModule,
+    UsersModule,
   ],
 })
 export class AppModule {}

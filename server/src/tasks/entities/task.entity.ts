@@ -6,6 +6,7 @@ import {
   PrimaryGeneratedColumn,
 } from 'typeorm';
 import { TaskCategory } from '../../task-categories/entities/task-category.entity.js';
+import { User } from '../../users/entities/user.entity.js';
 
 export enum TaskStatus {
   NEW = 'new',
@@ -37,4 +38,10 @@ export class Task {
   })
   @JoinColumn({ name: 'category_id' })
   category: TaskCategory | null;
+
+  @ManyToOne(() => User, (user) => user.tasks, {
+    nullable: true,
+  })
+  @JoinColumn({ name: 'user_id' })
+  user: User | null;
 }
