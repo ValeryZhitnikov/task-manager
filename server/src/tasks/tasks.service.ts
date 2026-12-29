@@ -14,7 +14,9 @@ export class TasksService {
 
   async create(createTaskDto: CreateTaskDto): Promise<Task> {
     const task = this.taskRepository.create({
-      ...createTaskDto,
+      title: createTaskDto.title,
+      description: createTaskDto.description,
+      status: createTaskDto.status,
       category: createTaskDto.category ? { id: createTaskDto.category } : null,
     });
     return this.taskRepository.save(task);
@@ -39,7 +41,9 @@ export class TasksService {
 
   async update(id: number, updateTaskDto: UpdateTaskDto): Promise<Task> {
     const result = await this.taskRepository.update(id, {
-      ...updateTaskDto,
+      title: updateTaskDto.title,
+      description: updateTaskDto.description,
+      status: updateTaskDto.status,
       category: updateTaskDto.category ? { id: updateTaskDto.category } : null,
     });
 
