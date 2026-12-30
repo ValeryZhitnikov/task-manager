@@ -28,6 +28,7 @@ export class AuthService {
           id: user.id,
           username: user.username,
           email: user.email,
+          role: user.role,
         };
       }
     }
@@ -36,7 +37,11 @@ export class AuthService {
   }
 
   async signIn(user: AuthenticatedUser): Promise<string> {
-    const payload: JwtPayload = { username: user.username, sub: user.id };
+    const payload: JwtPayload = {
+      username: user.username,
+      sub: user.id,
+      role: user.role,
+    };
     return this.jwtService.sign(payload);
   }
 
@@ -69,6 +74,7 @@ export class AuthService {
         id: createdUser.id,
         username: createdUser.username,
         email: createdUser.email,
+        role: createdUser.role,
       };
     } catch (error) {
       if (

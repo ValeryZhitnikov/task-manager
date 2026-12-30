@@ -12,13 +12,14 @@ import type { Response as ExpressResponse } from 'express';
 import type { AuthenticatedUser } from '../users/types/authenticated-user.data.js';
 import { LocalAuthGuard } from './guards/local-auth.guard.js';
 import { AuthService } from './auth.service.js';
-import { Public } from './decorators/public.decorator.js';
+import { Public } from '../common/decorators/public.decorator.js';
 import { SignInDto, SignUpDto } from './dto/auth.dto.js';
 import type {
   CurrentUserResponse,
   SignInResponse,
   SignOutResponse,
 } from './interfaces/auth-response.data.js';
+import { UserRole } from '../common/rbac/enums/user-role.enum.js';
 
 type AuthenticatedRequest = {
   user: AuthenticatedUser;
@@ -28,6 +29,7 @@ type JwtAuthenticatedRequest = {
   user: {
     userId: number;
     username: string;
+    role: UserRole;
   };
 };
 

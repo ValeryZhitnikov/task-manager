@@ -1,4 +1,10 @@
-import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
+import {
+  Column,
+  Entity,
+  OneToMany,
+  PrimaryGeneratedColumn,
+  type Relation,
+} from 'typeorm';
 import { Task } from '../../tasks/entities/task.entity.js';
 
 @Entity('task_categories')
@@ -12,5 +18,5 @@ export class TaskCategory {
   name: string;
 
   @OneToMany(() => Task, (task) => task.category)
-  tasks: Task[];
+  tasks: Relation<Task[]>;
 }

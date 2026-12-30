@@ -4,6 +4,7 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
+  type Relation,
 } from 'typeorm';
 import { TaskCategory } from '../../task-categories/entities/task-category.entity.js';
 import { User } from '../../users/entities/user.entity.js';
@@ -37,11 +38,11 @@ export class Task {
     onDelete: 'SET NULL',
   })
   @JoinColumn({ name: 'category_id' })
-  category: TaskCategory | null;
+  category: Relation<TaskCategory | null>;
 
   @ManyToOne(() => User, (user) => user.tasks, {
     nullable: true,
   })
   @JoinColumn({ name: 'user_id' })
-  user: User | null;
+  user: Relation<User | null>;
 }

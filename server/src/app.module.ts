@@ -5,6 +5,9 @@ import { TasksModule } from './tasks/tasks.module.js';
 import { TaskCategoriesModule } from './task-categories/task-categories.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { UsersModule } from './users/users.module.js';
+import { APP_GUARD } from '@nestjs/core';
+import { JwtAuthGuard } from './common/guards/jwt-auth.guard.js';
+import { PermissionsGuard } from './common/rbac/guards/permission.guard.js';
 
 @Module({
   imports: [
@@ -26,6 +29,16 @@ import { UsersModule } from './users/users.module.js';
     TaskCategoriesModule,
     AuthModule,
     UsersModule,
+  ],
+  providers: [
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: PermissionsGuard,
+    },
   ],
 })
 export class AppModule {}

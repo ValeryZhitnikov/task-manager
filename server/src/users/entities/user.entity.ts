@@ -5,8 +5,11 @@ import {
   Entity,
   OneToMany,
   PrimaryGeneratedColumn,
+  type Relation,
 } from 'typeorm';
 import { Task } from '../../tasks/entities/task.entity.js';
+import { UserRole } from '../../common/rbac/enums/user-role.enum.js';
+import { RefreshToken } from '../../auth/entities/refresh-token.entity.js';
 
 @Entity('users')
 export class User {
@@ -22,6 +25,13 @@ export class User {
   @Column({ select: false })
   passwordHash: string;
 
+  @Column({
+    type: 'enum',
+    enum: UserRole,
+    default: UserRole.USER,
+  })
+  role: UserRole;
+
   @CreateDateColumn()
   createdAt: Date;
 
@@ -29,5 +39,8 @@ export class User {
   deletedAt: Date | null;
 
   @OneToMany(() => Task, (task) => task.user)
-  tasks: Task[];
+  tasks: Relation<Task[]>;
+
+  @OneToMany(() => RefreshToken, (refreshToken) => refreshToken.user)
+  refreshTokens: Relation<RefreshToken[]>;
 }
