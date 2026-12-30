@@ -5,7 +5,7 @@ export async function updateTask(
   id: number,
   payload: UpdateTaskRequest,
 ): Promise<Task> {
-  const { data } = await apiClient.patch<Task>(`/tasks/${id}`, payload);
+  const { data } = await apiClient.patch<Task>(`/v1/tasks/${id}`, payload);
 
   return data;
 }

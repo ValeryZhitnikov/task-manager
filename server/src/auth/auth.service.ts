@@ -35,11 +35,9 @@ export class AuthService {
     return null;
   }
 
-  async signIn(user: AuthenticatedUser): Promise<{ access_token: string }> {
+  async signIn(user: AuthenticatedUser): Promise<string> {
     const payload: JwtPayload = { username: user.username, sub: user.id };
-    return {
-      access_token: this.jwtService.sign(payload),
-    };
+    return this.jwtService.sign(payload);
   }
 
   async signUp(user: SignUpDto): Promise<AuthenticatedUser> {
